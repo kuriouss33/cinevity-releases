@@ -11,7 +11,7 @@ A **CineVity** egy modern, gyors és letisztult asztali videólejátszó Windows
 ### Letöltés és telepítés (Minden az egyben / Out-of-the-Box)
 
 1. Nyisd meg a **[Legfrissebb kiadások (Releases)](https://github.com/kuriouss33/cinevity-releases/releases/latest)** oldalt.
-2. Töltsd le a `CineVity_1.5.0_x64-setup.exe` (vagy a legújabb `CineVity_..._x64-setup.exe`) telepítőt.
+2. Töltsd le a legújabb `CineVity_..._x64-setup.exe` telepítőt.
 3. Futtasd a telepítőt, majd indítsd el a **CineVity** alkalmazást.
 
 > **Gyárilag előkészített csomag (Out-of-the-Box):** A Windows telepítő alapból tartalmaz minden szükséges futtatókörnyezetet — a `libmpv` motort, a teljes **AI felskálázó futtatókörnyezetet** (`VapourSynth R73` + beágyazott Python 3.12 + `VSORT DirectML` + `2xNomosUni_compact_otf_medium.onnx`), a hordozható **CineVity Médiaszervert** (`mediaserver.exe`, `ffmpeg.exe`, `ffprobe.exe` és TV/Web klienst), valamint a csomagolt TV-telepítőket (`CineVity-AndroidTV.apk` + ADB és aláírt `CineVity.wgt` + SDB). Külön letöltés vagy kézi konfiguráció nem szükséges.
