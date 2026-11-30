@@ -8,6 +8,17 @@
 
 Ez a dokumentum összefoglalja a **CineVity** egyes kiadásainak új funkcióit és fejlesztéseit.
 
+### v1.6.0 (2026-11-30)
+- **Teljes Világos mód (Light Mode) & azonnali témaváltó:** Meleg törtfehér színséma minden nézeten, oldalsávon és modálon, azonnali Nap/Hold váltógombbal a főképernyőn, a Kollekció és a Névjegy fejlécében.
+- **Technikai média-adatlap („Stats for Nerds”):** A lejátszó bal felső sávjában látható megnyitott fájlnévre kattintva élőben frissülő technikai elemző modál nyílik meg a videó/audió kodekekkel, bitrátával, felbontással, FPS-sel, színprofillal/HDR adatokkal, hardveres dekóderrel, eldobott képkockákkal, gyorsítótárral, sávlistával és másolható jelentéssel.
+- **Finom UI animációk & megújult felület:** Animált megjelenés/eltűnés az oldalak, fiókok, modálok és kategória-/fülváltások között (`prefers-reduced-motion` támogatással), kerekítettebb gombok egységes hover kiemeléssel, kiemelt narancssárga Névjegy gombbal, nagyobb Kollekció/Médiaszerver gombokkal és reszponzív Play/Pause gombbal.
+- **Letisztult oldalsávok & javított Film/Sorozat részletek modál:** Duplikált feliratok eltávolítása a bal oldalsávból (aktív hangsáv-nyelv + felbontás jelvény a sávkártyán, csak jelvény a képarány-kártyán), rögzített **Előző** gombbal az alján és fölfelé nyíló képarány-menüvel; keskeny jobb oldalsáv vágódásának javítása automatikus ikon-móddal; pontosan poszterméretű poszterkeret fekete/fehér sávok nélkül és a modál kártyáján belül megjelenő, áttetsző leírás-panellel ellátott háttérkép.
+- **Megújult Android TV & Samsung Tizen TV főképernyő:** Új jobb felső eszköztár (jobbról balra): **Sync** gomb az asztali Kollekció (Filmek, Sorozatok, Egyéb videók) egygombos szinkronizálásához, **Folytatás PC-n** egykattintásos továbbjátszás (a TV-s lejátszás automatikus leállításával), az asztali alkalmazással megegyező 7-féle **Rendezés** menü és többszempontú **Szűrés** menü (megtekintettség, műfajok, minőség, évtized, minimum értékelés).
+- **„Megnézve” (Already Watched) állapotkövetés a TV alkalmazásokban & Médiaszerverben:** Minimalista zöld jelzők a DVD- és évad-gerinceken, zöld pipa jelvény a posztereken, megtekintettségi jelző a sorozat-epizódokon, valamint kézi „Megnézve” kapcsoló a film, sorozat és epizód részletező modálokban.
+
+### v1.5.3 (2026-11-28)
+- **Megújult alkalmazásikonok minden platformon:** Frissített ikonok a Windows asztali alkalmazáshoz (`.ico`, `.png`, faviconok), sűrűség-minősített Android TV Leanback bannerek (`mdpi`–`xxxhdpi`, `320×180` `xhdpi`) és indítóikonok (`CineVity-AndroidTV.apk`), valamint négyzetes (`512×512`) Samsung Smart Hub ikon és `1920×1080`-as indítási képernyő (`splash.png`) a Samsung Tizen TV alkalmazáshoz (`CineVity.wgt`).
+
 ### v1.5.0 (2026-11-27)
 - **Beépített AI felskálázás alapból (Out-of-the-Box):** A telepítő immár gyárilag tartalmazza a teljes VapourSynth R73, a beágyazott Python 3.12, a VSORT DirectML motor és a `2xNomosUni_compact_otf_medium.onnx` modell futtatókörnyezetét — külön letöltés nélkül, azonnal használható bármely Windows PC-n.
 - **Újrafordított CineVity Médiaszerver & javított TV/Web kliens:** Javítva az asztali Firefox/Brave böngészők 4K/HDR/HEVC végtelen töltési hibája nagy felbontású monitorokon (`is4KDisplay` és Samsung TV mód szétválasztásával), valamint pontosabb natív HLS hibakezelés, visszalépési lánc és autoplay kezelés.
@@ -62,6 +73,17 @@ Ez a dokumentum összefoglalja a **CineVity** egyes kiadásainak új funkcióit 
 ## 🇬🇧 English
 
 This document summarizes the new features and improvements added in each **CineVity** release.
+
+### v1.6.0 (2026-11-30)
+- **Full Light Mode & Instant Theme Switcher:** Warm off-white theme palette across every view, sidebar, and modal with an instant Sun/Moon toggle in the main player, Collection, and About headers.
+- **Technical Media Inspector ("Stats for Nerds"):** Clicking the opened filename pill in the top-left player bar now opens a live-updating technical inspector displaying video/audio codecs, live bitrates, source/output resolution, FPS, colorimetry/HDR info, hardware decoder, dropped frames, demuxer cache, full track listing, and a one-click copyable report.
+- **Smooth UI Animations & Polished Interface:** Animated enter/exit transitions for views, drawers, modals, and category/tab switches (with `prefers-reduced-motion` support), softer rounded buttons with consistent hover highlights, orange About button, larger equal-height Collection & Media Server buttons, and a responsive Play/Pause control.
+- **Cleaner Sidebars & Refined Movie/Series Details Modal:** Removed duplicate labels from left-sidebar cards (showing active audio language + video resolution badges on the Tracks card and badge-only Aspect Ratio), pinned the **Previous** button fixed at the bottom with an upward-opening aspect ratio menu, fixed narrow right-sidebar clipping with automatic icon-only utility buttons, fixed Continue Watching highlight clipping, and updated the Movie/Series details modal with a tight borderless-fit poster frame and modal-contained backdrop with a translucent description glass card.
+- **Redesigned Android TV & Samsung Tizen TV Header:** New top-right controls (right to left): one-click **Sync** button to pull updated Movies, TV Shows, and Other Videos from the desktop app, one-click **Continue on PC** button that hands off playback to the host PC and stops TV playback, desktop-matching 7-option **Sort** dropdown, and multi-criteria **Filter** dropdown (watched status, multi-select genres, quality, decade, minimum rating).
+- **"Already Watched" Tracking on TV Apps & Media Server:** Minimalist green watched indicators on DVD and season spines, rounded green checkbox badge on posters, watched status indicators on episode cards, and manual watched toggles in Movie, Series, and Episode detail modals.
+
+### v1.5.3 (2026-11-28)
+- **Refreshed App Icons Across All Platforms:** Updated Windows desktop icons (`.ico`, `.png`, and favicons), density-qualified Android TV Leanback banners (`mdpi`–`xxxhdpi`, `320×180` `xhdpi`) and launcher icons (`CineVity-AndroidTV.apk`), plus a square `512×512` Samsung Smart Hub launcher icon and `1920×1080` launch splash screen (`splash.png`) in `CineVity.wgt`.
 
 ### v1.5.0 (2026-11-27)
 - **Bundled AI Upscaling Out of the Box:** The Windows installer now ships with the complete VapourSynth R73, embedded Python 3.12, VSORT DirectML runtime, and `2xNomosUni_compact_otf_medium.onnx` model pre-bundled — ready for instant activation with zero extra downloads.
