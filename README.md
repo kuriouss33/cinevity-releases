@@ -11,12 +11,25 @@ A **CineVity** egy modern, gyors és letisztult asztali videólejátszó Windows
 ### Letöltés és telepítés (Minden az egyben / Out-of-the-Box)
 
 1. Nyisd meg a **[Legfrissebb kiadások (Releases)](https://github.com/kuriouss33/cinevity-releases/releases/latest)** oldalt.
-2. Töltsd le a legújabb `CineVity_..._x64-setup.exe` telepítőt.
+2. Töltsd le a legújabb `CineVity_<verzió>_x64-setup.exe` telepítőt.
 3. Futtasd a telepítőt, majd indítsd el a **CineVity** alkalmazást.
 
 > **Gyárilag előkészített csomag (Out-of-the-Box):** A Windows telepítő alapból tartalmaz minden szükséges futtatókörnyezetet — a `libmpv` motort, a teljes **AI felskálázó futtatókörnyezetet** (`VapourSynth R73` + beágyazott Python 3.12 + `VSORT DirectML` + `2xNomosUni_compact_otf_medium.onnx`), a hordozható **CineVity Médiaszervert** (`mediaserver.exe`, `ffmpeg.exe`, `ffprobe.exe` és TV/Web klienst), valamint a csomagolt TV-telepítőket (`CineVity-AndroidTV.apk` + ADB és aláírt `CineVity.wgt` + SDB). Külön letöltés vagy kézi konfiguráció nem szükséges.
 >
-> **Automatikus és megbízható frissítések:** Indításkor a CineVity automatikusan ellenőrzi a digitálisan aláírt (Minisign) frissítéseket, a telepítő pedig frissítés/eltávolítás előtt leállítja a háttérben futó segédfolyamatokat (`mediaserver.exe`, `adb.exe`, `sdb.exe`), így a frissítés mindig zökkenőmentes. A verziótörténet a [WHATS_NEW.md](WHATS_NEW.md) fájlban érhető el.
+> **Automatikus és megbízható frissítések:** Indításkor a CineVity automatikusan ellenőrzi a digitálisan aláírt (Minisign) frissítéseket, a telepítő pedig frissítés/eltávolítás előtt kíméletesen leállítja a háttérben futó segédfolyamatokat (`mediaserver.exe`, `adb.exe`, `sdb.exe`), így a frissítés mindig zökkenőmentes. A verziótörténet a [WHATS_NEW.md](WHATS_NEW.md) fájlban érhető el.
+
+#### ⚠️ Vírusirtó és Windows SmartScreen figyelmeztetés (Aláíratlan Windows csomag)
+
+A CineVity egy független fejlesztésű projekt, ezért a Windows telepítő (`CineVity_*_x64-setup.exe`) és a csomagolt futtatható fájlok (`cinevity.exe`, `mediaserver.exe`, `ffmpeg.exe`, `sdb.exe` stb.) **nem rendelkeznek fizetős Windows Authenticode aláírással**.
+
+* **Mit jelent ez vírusirtó használata esetén?**
+  * A **Windows Defender SmartScreen** ismeretlen kiadóként jelezheti a telepítőt (*„A Windows megvédte a számítógépét”*).
+  * Harmadik féltől származó vírusirtók (pl. Bitdefender, Avast, AVG, ESET, Kaspersky, Norton) heurisztikus alapon **blokkolhatják vagy karanténba helyezhetik** a telepítőt vagy a helyi HTTP/WebSocket szervert indító `mediaserver.exe` / `ffmpeg.exe` fájlokat — ez aláíratlan független alkalmazásoknál gyakori **téves riasztás (false positive)**.
+  * Megjegyzés: az alkalmazáson belüli frissítések ettől függetlenül **Minisign** kriptográfiai aláírással vannak védve (`.sig`), így az alkalmazás elutasítja a módosított frissítési csomagokat, azonban a Windows / vírusirtók kizárólag a fizetős Authenticode tanúsítványt fogadják el.
+* **Teendő, ha telepíteni szeretnéd:**
+  1. **Csak a hivatalos [GitHub Releases](https://github.com/kuriouss33/cinevity-releases/releases) oldalról** töltsd le a telepítőt, és igény szerint ellenőrizd a kiadásnál feltüntetett **SHA-256** ellenőrzőösszeget.
+  2. **Windows SmartScreen esetén:** kattints a **További információ** (*More info*) → **Futtatás mindenképp** (*Run anyway*) gombra.
+  3. **Vírusirtó blokkolás esetén:** engedélyezd / állítsd vissza a fájlt a vírusirtó védelmi előzményeiben, és szükség esetén add hozzá a `%LOCALAPPDATA%\CineVity` telepítési mappát a kivételekhez. Ha nem bízol aláíratlan binárisokban, ne telepítsd — a forráskód helyben is ellenőrizhető és lefordítható.
 
 ---
 
@@ -97,12 +110,25 @@ A **CineVity** egy modern, gyors és letisztult asztali videólejátszó Windows
 ### Download & Installation (Out of the Box)
 
 1. Visit the **[Latest Releases](https://github.com/kuriouss33/cinevity-releases/releases/latest)** page.
-2. Download the `CineVity_1.5.0_x64-setup.exe` (or the latest `CineVity_..._x64-setup.exe`) installer.
+2. Download the latest `CineVity_<version>_x64-setup.exe` installer.
 3. Run the installer and launch **CineVity**.
 
 > **All Dependencies Bundled Out of the Box:** The Windows installer pre-bundles every runtime dependency—`libmpv`, the full **AI Upscaling runtime** (`VapourSynth R73` + embedded Python 3.12 + `VSORT DirectML` + `2xNomosUni_compact_otf_medium.onnx`), the portable **CineVity Media Server** (`mediaserver.exe`, `ffmpeg.exe`, `ffprobe.exe`, and the TV/Web client), plus the **TV App Installers** (`CineVity-AndroidTV.apk` + ADB and signed `CineVity.wgt` + SDB). No manual setup or extra downloads are required.
 >
-> **Automatic & Reliable Updates:** On startup, CineVity checks for Minisign-verified updates and prompts to download, install, and relaunch automatically. Before upgrading or uninstalling, the NSIS hooks terminate background helper processes (`mediaserver.exe`, `adb.exe`, `sdb.exe`) to ensure clean file replacement. See [WHATS_NEW.md](WHATS_NEW.md) for full release notes.
+> **Automatic & Reliable Updates:** On startup, CineVity checks for Minisign-verified updates and prompts to download, install, and relaunch automatically. Before upgrading or uninstalling, the NSIS hooks gracefully stop background helper processes (`mediaserver.exe`, `adb.exe`, `sdb.exe`) to ensure clean file replacement. See [WHATS_NEW.md](WHATS_NEW.md) for full release notes.
+
+#### ⚠️ Antivirus & Windows SmartScreen Notice (Unsigned Windows Binaries)
+
+CineVity is an independent project, and the Windows installer (`CineVity_*_x64-setup.exe`) as well as the bundled executables (`cinevity.exe`, `mediaserver.exe`, `ffmpeg.exe`, `sdb.exe`, etc.) are **not Authenticode code-signed** with a paid Windows certificate.
+
+* **What this means if you use antivirus software:**
+  * **Windows Defender SmartScreen** may show an *"Unknown publisher / Windows protected your PC"* prompt.
+  * Third-party antivirus suites (Bitdefender, Avast, AVG, ESET, Kaspersky, Norton, etc.) may flag or quarantine the setup `.exe` or bundled components such as `mediaserver.exe` (which opens a local LAN HTTP/WebSocket server) and `ffmpeg.exe`. This is a **heuristic false positive** common to unsigned indie Windows installers.
+  * Note: In-app updates *are* cryptographically verified via **Minisign** (`.sig`) to prevent tampering, but Windows SmartScreen and antivirus vendors only recognize paid Authenticode certificates.
+* **What to do if you choose to install:**
+  1. Download **only** from the official [GitHub Releases](https://github.com/kuriouss33/cinevity-releases/releases) page, and optionally verify the **SHA-256** checksum published in the release notes.
+  2. On **Windows SmartScreen**, click **More info** → **Run anyway**.
+  3. If a third-party **antivirus** blocks or quarantines the installer or `mediaserver.exe`, restore/allow it in your AV protection history and, if needed, add `%LOCALAPPDATA%\CineVity` to your AV exclusions. If you prefer not to run unsigned binaries, do not install the prebuilt binary—you can audit and build from source instead.
 
 ---
 
